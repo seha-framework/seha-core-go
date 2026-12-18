@@ -5,9 +5,12 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/seha-framework/seha-core-go/internal/repotest"
 )
 
 func TestWelcomeConformance(t *testing.T) {
+	repotest.Root(t)
 	dirs, err := filepath.Glob("../../../spec/conformance/welcome/*")
 	if err != nil || len(dirs) == 0 {
 		t.Fatal("no welcome case")

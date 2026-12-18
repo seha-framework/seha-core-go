@@ -10,10 +10,13 @@ import (
 	"github.com/seha-framework/seha-core-go/model"
 	"github.com/seha-framework/seha-core-go/schema"
 	"github.com/seha-framework/seha-core-go/strictjson"
+
+	"github.com/seha-framework/seha-core-go/internal/repotest"
 )
 
 // TestConformance runs the cases shared by every core.
 func TestConformance(t *testing.T) {
+	repotest.Root(t)
 	root := filepath.Join("..", "..", "..", "spec", "conformance", "views")
 	entries, err := os.ReadDir(root)
 	if err != nil {

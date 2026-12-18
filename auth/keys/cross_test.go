@@ -9,6 +9,8 @@ import (
 	"time"
 
 	"github.com/seha-framework/seha-core-go/auth/keys"
+
+	"github.com/seha-framework/seha-core-go/internal/repotest"
 )
 
 var labels = []string{"refresh", "csrf", "page-csrf", "page-session"}
@@ -16,6 +18,7 @@ var labels = []string{"refresh", "csrf", "page-csrf", "page-session"}
 // TestRingAcrossCores: the PHP and Python cores read the same key ring and
 // derive the same keys, so tokens and cookies of one gateway hold on another.
 func TestRingAcrossCores(t *testing.T) {
+	repotest.Root(t)
 	dir := filepath.Join(t.TempDir(), "keys")
 	if _, _, err := keys.Rotate(dir, time.Now()); err != nil {
 		t.Fatal(err)

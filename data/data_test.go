@@ -8,6 +8,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -214,7 +215,7 @@ func TestRawSQLRejectsVariables(t *testing.T) {
 			goVersion = v
 		}
 	}
-	write("go.mod", "module probe\n\ngo "+goVersion+"\n\nrequire github.com/seha-framework/seha-core-go v0.0.0\n\nreplace github.com/seha-framework/seha-core-go => "+coreDir+"\n")
+	write("go.mod", "module probe\n\ngo "+goVersion+"\n\nrequire github.com/seha-framework/seha-core-go v0.0.0\n\nreplace github.com/seha-framework/seha-core-go => "+strconv.Quote(coreDir)+"\n")
 	write("main.go", `package main
 
 import "github.com/seha-framework/seha-core-go/data"

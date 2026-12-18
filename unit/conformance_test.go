@@ -15,6 +15,8 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	"github.com/seha-framework/seha-core-go/internal/repotest"
 )
 
 // foreignUnits lists units written with other cores. Each must serve the
@@ -98,6 +100,7 @@ func startForeign(t *testing.T, cmdline []string, token string) string {
 }
 
 func TestConformance(t *testing.T) {
+	repotest.Root(t)
 	for lang, cmdline := range foreignUnits() {
 		t.Run(lang, func(t *testing.T) {
 			raw := NewToken()

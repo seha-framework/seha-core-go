@@ -13,6 +13,8 @@ import (
 
 	"github.com/seha-framework/seha-core-go/contract"
 	"github.com/seha-framework/seha-core-go/model"
+
+	"github.com/seha-framework/seha-core-go/internal/repotest"
 )
 
 func TestCutModel(t *testing.T) {
@@ -126,6 +128,7 @@ func TestCutController(t *testing.T) {
 // The views of spec/conformance/cut, written by every core's cut controller.
 // SEHA_WRITE_CUT_CASES=1 writes them.
 func TestCutViewConformance(t *testing.T) {
+	repotest.Root(t)
 	dir := filepath.Join("..", "..", "..", "spec", "conformance", "cut")
 	set, err := model.Load(dir)
 	if err != nil {

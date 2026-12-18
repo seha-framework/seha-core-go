@@ -70,25 +70,8 @@ func (s Set) Disagreements(all []*strata.Stratum) []Disagreement {
 		seen := map[string]bool{}
 		for _, want := range s.Columns(name) {
 			seen[want.Name] = true
-			got, ok := t[want.Name]
-			if !ok {
-				out = append(out, Disagreement{Model: name, Column: want.Name, Kind: "missing"})
-				continue
-			}
-			ref := ""
-			if want.Ref != "" {
-				ref = want.Ref + ".id"
-			}
-			od := func(v string) string {
-				if v == "" {
-					return "restrict"
-				}
-				return v
-			}
-			if got.Type != want.Type || got.Length != want.Length || got.Primary != want.Primary ||
-				got.Unique != want.Unique || (got.Nullable && !got.Primary) != want.Nullable ||
-				got.References != ref || (ref != "" && od(got.OnDelete) != od(want.OnDelete)) {
-				out = append(out, Disagreement{Model: name, Column: want.Name, Kind: "differs"})
+			if d := columnDisagrees(name, want, t); d != nil {
+				out = append(out, *d)
 			}
 		}
 		var extra []string
@@ -102,7 +85,57 @@ func (s Set) Disagreements(all []*strata.Stratum) []Disagreement {
 			out = append(out, Disagreement{Model: name, Column: c, Kind: "extra"})
 		}
 	}
+	if acc := s.account(); acc != nil && len(acc.Fields) > 0 {
+		switch t := tables["accounts"]; {
+		case sqlOnly || bySQL["accounts"]:
+			out = append(out, Disagreement{Model: "account", Kind: "sql", Table: "accounts"})
+		case t == nil:
+			out = append(out, Disagreement{Model: "account", Kind: "no_table", Table: "accounts"})
+		default:
+			view := Set{"account": &Model{Name: "account", Table: "accounts", Key: "uuid", Fields: acc.Fields}}
+			for _, want := range view.Columns("account") {
+				if want.Name == "id" {
+					continue
+				}
+				if d := columnDisagrees("account", want, t); d != nil {
+					out = append(out, *d)
+				}
+			}
+		}
+	}
 	return out
+}
+
+func (s Set) account() *Model {
+	for _, m := range s {
+		if m.Account != nil {
+			return m.Account
+		}
+	}
+	return nil
+}
+
+func columnDisagrees(model string, want Column, t map[string]data.Column) *Disagreement {
+	got, ok := t[want.Name]
+	if !ok {
+		return &Disagreement{Model: model, Column: want.Name, Kind: "missing"}
+	}
+	ref := ""
+	if want.Ref != "" {
+		ref = want.Ref + ".id"
+	}
+	od := func(v string) string {
+		if v == "" {
+			return "restrict"
+		}
+		return v
+	}
+	if got.Type != want.Type || got.Length != want.Length || got.Primary != want.Primary ||
+		got.Unique != want.Unique || (got.Nullable && !got.Primary) != want.Nullable ||
+		got.References != ref || (ref != "" && od(got.OnDelete) != od(want.OnDelete)) {
+		return &Disagreement{Model: model, Column: want.Name, Kind: "differs"}
+	}
+	return nil
 }
 
 // CheckStrata fails when a model and the table its strata build disagree.

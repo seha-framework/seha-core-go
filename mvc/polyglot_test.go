@@ -17,6 +17,8 @@ import (
 	"github.com/seha-framework/seha-core-go/kernel"
 	"github.com/seha-framework/seha-core-go/mvc"
 	"github.com/seha-framework/seha-core-go/unit"
+
+	"github.com/seha-framework/seha-core-go/internal/repotest"
 )
 
 const unitsManifest = `[project]
@@ -68,6 +70,7 @@ func scenario(t *testing.T, k *kernel.Kernel) []string {
 // A Go controller gives the same answers whether its model is served by the
 // gateway or by a unit in another language.
 func TestModelServedByUnit(t *testing.T) {
+	repotest.Root(t)
 	_, self, _, _ := runtime.Caller(0)
 	cores := filepath.Join(filepath.Dir(self), "..", "..")
 	for _, lang := range []struct {

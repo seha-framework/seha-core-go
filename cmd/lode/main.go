@@ -26,7 +26,7 @@ import (
 	"github.com/seha-framework/seha-core-go/vault"
 )
 
-var version = "0.1.0-dev"
+var version = "0.1.1-dev"
 
 func main() { os.Exit(run(os.Args[1:], os.Stdout, os.Stderr)) }
 

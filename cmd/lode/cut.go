@@ -23,6 +23,7 @@ const cutUsage = `usage:
   lode cut handler <id>
   lode cut model <name> --field name:type[:option...] [--field ...]
   lode cut model <name> --sync
+  lode cut account --field name:type[:option...] [--field ...]
   lode cut controller <resource> [--model m] [--page] [--path /...] [--access public|session|scope]
                 [--reason "..."] [--write-reason "..."] [--actions index,show,create,update,delete]`
 

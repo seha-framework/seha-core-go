@@ -13,6 +13,8 @@ import (
 
 	"github.com/seha-framework/seha-core-go/kernel"
 	"github.com/seha-framework/seha-core-go/unit"
+
+	"github.com/seha-framework/seha-core-go/internal/repotest"
 )
 
 type relayCases struct {
@@ -69,6 +71,7 @@ func relayProject(t *testing.T, extra string) string {
 // TestRelayConformance runs the shared delegation cases with the Go gateway
 // and the Python conformance unit.
 func TestRelayConformance(t *testing.T) {
+	repotest.Root(t)
 	if _, err := exec.LookPath("python3"); err != nil {
 		t.Skip("python3 not installed")
 	}

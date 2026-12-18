@@ -8,10 +8,13 @@ import (
 
 	"github.com/seha-framework/seha-core-go/data"
 	"github.com/seha-framework/seha-core-go/strata"
+
+	"github.com/seha-framework/seha-core-go/internal/repotest"
 )
 
 // The generated strata compile with the strata engine of this core.
 func TestStratumCompiles(t *testing.T) {
+	repotest.Root(t)
 	base := filepath.Join("..", "..", "..", "spec", "conformance", "models", "serial_and_refs")
 	set, err := Load(base)
 	if err != nil {
